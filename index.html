@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interactive Light</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #080a10;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .light {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(
+                circle,
+                #405bc5,
+                transparent 70%
+            );
+            transform: translate(-50%, -50%);
+            left: 50%;
+            top: 50%;
+            pointer-events: none;
+        }
+
+        .content {
+            position: relative;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        h1 {
+            font-size: 60px;
+            font-weight: 300;
+            letter-spacing: 8px;
+        }
+
+        p {
+            color: #aab3ce;
+            letter-spacing: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="light" id="light"></div>
+
+    <div class="content">
+        <h1>INTERACTIVE LIGHT</h1>
+        <p>MOVE YOUR CURSOR</p>
+    </div>
+
+    <script>
+        const light = document.getElementById("light");
+
+        document.addEventListener("mousemove", (event) => {
+            light.style.left = event.clientX + "px";
+            light.style.top = event.clientY + "px";
+        });
+    </script>
+
+</body>
+</html>
